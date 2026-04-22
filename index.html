@@ -1,0 +1,100 @@
+<!-- Shiv Patel & Joshua Cody - IT 4403 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Finder</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav>
+    <h1 class="logo">Find a Movie</h1>
+    <div class="nav-links">
+      <button class="nav-btn active" data-view="home">Home</button>
+      <button class="nav-btn" data-view="search">Search</button>
+      <button class="nav-btn" data-view="favorites">The Favorites (<span id="favNum">0</span>)</button>
+  </div>
+  </nav>
+  <div id="loading" style="display:none;">
+    <p>Loading.....</p>
+  </div>
+
+  <div id="toast"></div>
+  <div id="app">
+
+    <!--Home Page -->
+    <div id="view-home" class="view active">
+      <div class="home-header">
+        <h2>Most Popular Movies &amp; TV Shows</h2>
+        <div class="controlFilter">
+          <button class="movieBtn active" data-type="movie">Movies</button>
+          <button class="type-btn" data-type="tv">TV Shows</button>
+          <select id="genre-filter"> <option value="">All Genres</option> </select>
+        </div>
+      </div>
+      <div id="movieResult" class="grid"></div>
+      <div class="pagination">
+      <button id="prev-btn" disabled>Back</button>
+      <span id="page-num">Page 1</span>
+      <button id="next-btn">Next</button>
+      </div>
+    </div>
+
+    <!-- Search for Movie -->
+    <div id="view-search" class="view">
+      <div class="search-area">
+        <h2>Search</h2>
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Enter name of movie or TV show to search..."/>
+          <button id="search-btn">Search</button>
+        </div>
+        <div class="search-options">
+          <label>Type:
+            <select id="search-type">
+              <option value="multi">All</option>
+              <option value="movie">Movies</option>
+              <option value="tv">TV Shows</option> </select>
+          </label>
+          <label>Sort:
+            <select id="sort-by">
+              <option value="popularity">Popularity</option>
+              <option value="title">Title A-Z</option>
+              <option value="rating">Rating</option>
+            </select>
+          </label>
+        </div>
+        <ul id="suggestions"></ul>
+      </div>
+      <div id="search-grid" class="grid"></div>
+      <div class="pagination" id="search-pages" style="display:none;">
+        <button id="search-prev">Back</button>
+        <span id="search-page-num">Page 1</span>
+        <button id="search-next">Next</button>
+      </div>
+    </div>
+    <div id="view-detail" class="view">
+      <button id="back-btn">&#8592; Click to return</button>
+      <div id="movieInfo"></div>
+    </div>
+
+    <!-- Favorites Page -->
+    <div id="view-favorites" class="view">
+      <div class="fav-top">
+        <h2>Your Personal Favorites</h2>
+        <button id="clear-btn">Clear Everything</button>
+      </div>
+      <p id="fav-empty" style="display:none;">No favorites added yet!</p>
+      <div id="fav-grid" class="grid"></div>
+    </div>
+  </div>
+
+  <footer>
+  <p>Movie Finder &mdash; IT 4403 | All information provided by <a href="https://www.themoviedb.org/" target="_blank">TMDB</a></p>
+  </footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
